@@ -55,7 +55,7 @@ function renderCard(candidate) {
   return `
     <article class="card" data-id="${candidate.id}">
       <div class="card-name">${escapeHtml(candidate.name)}</div>
-      <div class="card-meta">${PROGRAMS[candidate.program]} · ${candidate.level}${candidate.phone ? ' · ' + candidate.phone : ''}</div>
+      <div class="card-meta">${PROGRAMS[candidate.program]} · ${candidate.level}${candidate.phone ? ' · ' + escapeHtml(candidate.phone) : ''}</div>
     </article>`;
 }
 
