@@ -35,7 +35,20 @@
       </form>
     </section>
 
-    <div id="notice" class="notice" hidden></div>
+    <section class="panel">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Поиск по ФИО или телефону">
+        <select id="filter-program">
+          <option value="all">Все программы</option>
+          <option value="ausbildung">Ausbildung</option>
+          <option value="aupair">Au-pair</option>
+          <option value="ferienjob">Ferienjob</option>
+          <option value="work">Работа (специалист)</option>
+        </select>
+      </div>
+      <div id="stats" class="stats"></div>
+      <div id="notice" class="notice" hidden></div>
+    </section>
 
     <section id="board" class="board"></section>
   </main>

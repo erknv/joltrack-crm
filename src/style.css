@@ -68,6 +68,17 @@ button {
   cursor: pointer;
 }
 
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 180px;
+}
+
 .board {
   display: grid;
   grid-template-columns: repeat(6, minmax(170px, 1fr));
@@ -129,6 +140,20 @@ button {
   display: flex;
   gap: 4px;
   align-items: center;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.stat {
+  background: #eef2ff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
 }
 
 .notice {
