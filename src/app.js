@@ -31,6 +31,34 @@ function saveCandidates(list) {
 
 let candidates = loadCandidates();
 
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function addCandidate(data) {
+  candidates.push({
+    id: Date.now(),
+    name: data.name.trim(),
+    phone: data.phone.trim(),
+    program: data.program,
+    level: data.level,
+    stage: 'application',
+    createdAt: new Date().toISOString().slice(0, 10),
+  });
+  saveCandidates(candidates);
+  render();
+}
+
+function renderCard(candidate) {
+  return `
+    <article class="card" data-id="${candidate.id}">
+      <div class="card-name">${escapeHtml(candidate.name)}</div>
+      <div class="card-meta">${PROGRAMS[candidate.program]} · ${candidate.level}${candidate.phone ? ' · ' + candidate.phone : ''}</div>
+    </article>`;
+}
+
 function render() {
   const board = document.getElementById('board');
   board.innerHTML = STAGES.map((stage) => {
@@ -38,8 +66,22 @@ function render() {
     return `
       <div class="column">
         <h3>${stage.title} (${items.length})</h3>
+        ${items.map(renderCard).join('')}
       </div>`;
   }).join('');
 }
+
+document.getElementById('candidate-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const name = document.getElementById('c-name').value;
+  if (!name.trim()) return;
+  addCandidate({
+    name,
+    phone: document.getElementById('c-phone').value,
+    program: document.getElementById('c-program').value,
+    level: document.getElementById('c-level').value,
+  });
+  event.target.reset();
+});
 
 render();
