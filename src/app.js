@@ -87,6 +87,12 @@ function toggleDocument(id, doc) {
   render();
 }
 
+function deleteCandidate(id) {
+  candidates = candidates.filter((c) => c.id !== id);
+  saveCandidates(candidates);
+  render();
+}
+
 function renderCard(candidate) {
   const docsHtml = DOCUMENTS.map((doc) => `
       <li><label><input type="checkbox" data-doc="${doc}" ${candidate.docs.includes(doc) ? 'checked' : ''}> ${doc}</label></li>`).join('');
@@ -98,6 +104,7 @@ function renderCard(candidate) {
       <div class="card-actions">
         <button data-action="back" title="Предыдущий этап">←</button>
         <button data-action="next" title="Следующий этап">→</button>
+        <button data-action="delete" class="btn-delete" title="Удалить">✕</button>
       </div>
     </article>`;
 }
@@ -133,6 +140,7 @@ document.getElementById('board').addEventListener('click', (event) => {
   const id = Number(button.closest('.card').dataset.id);
   if (button.dataset.action === 'next') moveCandidate(id, 1);
   if (button.dataset.action === 'back') moveCandidate(id, -1);
+  if (button.dataset.action === 'delete') deleteCandidate(id);
 });
 
 document.getElementById('board').addEventListener('change', (event) => {
