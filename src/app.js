@@ -51,11 +51,26 @@ function addCandidate(data) {
   render();
 }
 
+function moveCandidate(id, step) {
+  const candidate = candidates.find((c) => c.id === id);
+  if (!candidate) return;
+  const index = STAGES.findIndex((s) => s.id === candidate.stage);
+  const next = index + step;
+  if (next < 0 || next >= STAGES.length) return;
+  candidate.stage = STAGES[next].id;
+  saveCandidates(candidates);
+  render();
+}
+
 function renderCard(candidate) {
   return `
     <article class="card" data-id="${candidate.id}">
       <div class="card-name">${escapeHtml(candidate.name)}</div>
       <div class="card-meta">${PROGRAMS[candidate.program]} · ${candidate.level}${candidate.phone ? ' · ' + escapeHtml(candidate.phone) : ''}</div>
+      <div class="card-actions">
+        <button data-action="back" title="Предыдущий этап">←</button>
+        <button data-action="next" title="Следующий этап">→</button>
+      </div>
     </article>`;
 }
 
@@ -82,6 +97,14 @@ document.getElementById('candidate-form').addEventListener('submit', (event) => 
     level: document.getElementById('c-level').value,
   });
   event.target.reset();
+});
+
+document.getElementById('board').addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  const id = Number(button.closest('.card').dataset.id);
+  if (button.dataset.action === 'next') moveCandidate(id, 1);
+  if (button.dataset.action === 'back') moveCandidate(id, -1);
 });
 
 render();
