@@ -21,7 +21,9 @@ const DOCUMENTS = ['Паспорт', 'Диплом / справка', 'Фото'
 
 function loadCandidates() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    const list = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    // кандидаты, сохранённые до появления чек-листа, не имеют поля docs
+    return list.map((c) => ({ docs: [], ...c }));
   } catch (e) {
     return [];
   }
