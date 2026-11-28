@@ -13,6 +13,28 @@
   </header>
 
   <main class="layout">
+    <section class="panel">
+      <h2>Новый кандидат</h2>
+      <form id="candidate-form" class="candidate-form">
+        <input id="c-name" type="text" placeholder="ФИО кандидата" required>
+        <input id="c-phone" type="tel" placeholder="Телефон / WhatsApp">
+        <select id="c-program">
+          <option value="ausbildung">Ausbildung</option>
+          <option value="aupair">Au-pair</option>
+          <option value="ferienjob">Ferienjob</option>
+          <option value="work">Работа (специалист)</option>
+        </select>
+        <select id="c-level">
+          <option value="A0">A0</option>
+          <option value="A1">A1</option>
+          <option value="A2">A2</option>
+          <option value="B1">B1</option>
+          <option value="B2">B2</option>
+        </select>
+        <button type="submit">Добавить</button>
+      </form>
+    </section>
+
     <section id="board" class="board"></section>
   </main>
 
