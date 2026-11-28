@@ -34,6 +34,7 @@ function saveCandidates(list) {
 }
 
 let candidates = loadCandidates();
+const filters = { query: '', program: 'all' };
 
 function escapeHtml(text) {
   const div = document.createElement('div');
@@ -95,6 +96,15 @@ function deleteCandidate(id) {
   render();
 }
 
+function matchesFilters(candidate) {
+  const query = filters.query.toLowerCase();
+  const byQuery = !query
+    || candidate.name.toLowerCase().includes(query)
+    || candidate.phone.includes(query);
+  const byProgram = filters.program === 'all' || candidate.program === filters.program;
+  return byQuery && byProgram;
+}
+
 function renderCard(candidate) {
   const docsHtml = DOCUMENTS.map((doc) => `
       <li><label><input type="checkbox" data-doc="${doc}" ${candidate.docs.includes(doc) ? 'checked' : ''}> ${doc}</label></li>`).join('');
@@ -111,16 +121,27 @@ function renderCard(candidate) {
     </article>`;
 }
 
+function renderStats(visible) {
+  const stats = document.getElementById('stats');
+  const departed = visible.filter((c) => c.stage === 'departed').length;
+  stats.innerHTML = `
+    <span class="stat">Всего: ${visible.length}</span>
+    <span class="stat">В работе: ${visible.length - departed}</span>
+    <span class="stat">Улетели: ${departed}</span>`;
+}
+
 function render() {
   const board = document.getElementById('board');
+  const visible = candidates.filter(matchesFilters);
   board.innerHTML = STAGES.map((stage) => {
-    const items = candidates.filter((c) => c.stage === stage.id);
+    const items = visible.filter((c) => c.stage === stage.id);
     return `
       <div class="column">
         <h3>${stage.title} (${items.length})</h3>
         ${items.map(renderCard).join('')}
       </div>`;
   }).join('');
+  renderStats(visible);
 }
 
 document.getElementById('candidate-form').addEventListener('submit', (event) => {
@@ -149,6 +170,16 @@ document.getElementById('board').addEventListener('change', (event) => {
   if (!event.target.dataset.doc) return;
   const id = Number(event.target.closest('.card').dataset.id);
   toggleDocument(id, event.target.dataset.doc);
+});
+
+document.getElementById('search').addEventListener('input', (event) => {
+  filters.query = event.target.value;
+  render();
+});
+
+document.getElementById('filter-program').addEventListener('change', (event) => {
+  filters.program = event.target.value;
+  render();
 });
 
 render();
