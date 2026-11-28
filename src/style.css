@@ -1,0 +1,49 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.topbar {
+  background: #1e3a8a;
+  color: #fff;
+  padding: 16px 24px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.topbar p {
+  margin: 4px 0 0;
+  opacity: 0.8;
+}
+
+.layout {
+  padding: 16px 24px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(170px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.column {
+  background: #e5e7eb;
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 200px;
+}
+
+.column h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
